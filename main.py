@@ -54,10 +54,6 @@ class Bot:
         back = min(bars, len(hist) - 1)
         return hist[-1] / hist[-1 - back] - 1.0
 
-    def _value(self, sym, qty, price):
-        qs, ps = self.scale[sym]
-        return qty * price * 10 ** self.quote_scale // 10 ** (qs + ps)
-
     def _order(self, side, sym, amount_key, amount):
         self.order_no += 1
         return {"side": side, "client_id": "o%d" % self.order_no,
