@@ -123,8 +123,11 @@ class Bot:
                 cands.append((drop, sym))
         cands.sort()
         slots = MAX_POSITIONS - len([s for s in held if s not in selling])
+        # Late entries get less time to bounce before the forced
+        # flatten, so taper their size instead of cutting them off.
+        slice_frac = SLICE * (0.6 if bar_no > 54 else 1.0)
         for _drop, sym in cands[:max(0, slots)]:
-            amt = min(int(SLICE * equity), budget)
+            amt = min(int(slice_frac * equity), budget)
             if amt > 10 ** self.quote_scale:
                 orders.append(self._order(
                     "buy", sym, "notional_quote_units", amt))
